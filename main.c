@@ -2,8 +2,11 @@
 #include "tarea.h"
 #include <stdbool.h>
 
+
 int main(){
-    char tareas[10][100];
+
+    Tarea tareas[100];
+
     int n_tareas = 0;
     bool seguir = true;
     
@@ -20,11 +23,16 @@ int main(){
             mostrar_tareas(tareas, &n_tareas);
             break;
         case 3:
+            completar_tarea(tareas, &n_tareas);
+            break;
+        /*case 4:
+            eliminar_tarea(tareas, &n_tareas);
+            break;*/
+        case 5:
             seguir = false;
             break;
         default:
             break;
         }
-
     }
 }

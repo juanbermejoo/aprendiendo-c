@@ -1,7 +1,17 @@
 #ifndef TAREA_H
 #define TAREA_H
 
-void agregar_tarea(char tareas[][100], int *n);
-void mostrar_tareas(char tareas[][100], int *n);
+#include <stdbool.h>
+
+typedef struct {
+    char nombre[20];
+    bool completada;
+    int id;
+} Tarea;
+
+void agregar_tarea(Tarea tareas[], int *n);
+void mostrar_tareas(Tarea tareas[], int *n);
+void completar_tarea(Tarea tareas[], int *n);
+void eliminar_tarea(Tarea tareas[], int *n);
 
 #endif
