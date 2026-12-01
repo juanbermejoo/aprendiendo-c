@@ -1,19 +1,25 @@
 #include <stdio.h>
 #include "tarea.h"
 
-int buscar_tarea(Tarea tareas[], int *n,int id ){
+int buscar_tarea(Tarea tareas[], int n,int id ){
     int resultado;
-    for (int i= 0 ; i<*n;i++){
+    for (int i= 0 ; i< n;i++){
         if (tareas[i].id == id)
-            resultado = i;
+            return i;
     }
-    return resultado;
+    return -1;
 }
 
 void agregar_tarea(Tarea tareas[], int *n){
+
+    if (*n >= 100) {
+    printf("No se pueden anadir mas tareas.\n");
+    return;
+    }
+
     printf("Que tarea desea anadir?\n");
     getchar();
-    fgets(tareas[*n].nombre, 100, stdin);
+    fgets(tareas[*n].nombre, sizeof(tareas[*n].nombre), stdin);
     tareas[*n].id = *n + 1;
     tareas[*n].completada = false;
     
@@ -43,9 +49,8 @@ void mostrar_tareas(Tarea tareas[], int *n){
 
 void eliminar_tarea(Tarea tareas[],int j,  int *n){
     
-    for (int i = j; i < *n ; i++){
+    for (int i = j; i < *n-1 ; i++){
         tareas[i] = tareas[i+1];
-        tareas[i].id-- ;
     }
     *n = *n -1;
 }
@@ -54,17 +59,27 @@ void completar_tarea(Tarea tareas[], int *n){
     int id, i;
     printf("Que tarea desea completar? \n");
     scanf("%d", &id);
-    i = buscar_tarea(tareas, n, id);
+    i = buscar_tarea(tareas, *n, id);
+    if ( i == -1 ){
+        printf("Numero de ID incorrecto. \n");
+        return;
+    }
     tareas[i].completada = true;
 
     if (tareas[i].autoeliminar)
-        eliminar_tarea(tareas,i, n);
+        eliminar_tarea(tareas,i, *n);
 }
 
 void eliminar_tarea_any(Tarea tareas[], int *n){
-    int id,j;
+    int id,i;
     printf("Que tarea desea eliminar? \n");
     scanf("%d", &id);
-    j = buscar_tarea(tareas, n, id);
-    eliminar_tarea(tareas,j, n);
+    i = buscar_tarea(tareas, *n, id);
+
+    if (i == -1){
+        printf("Numero de ID incorrecto. \n");
+            return;
+    }
+
+    eliminar_tarea(tareas,i, n);
 }
