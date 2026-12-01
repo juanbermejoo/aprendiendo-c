@@ -5,13 +5,14 @@
 
 typedef struct {
     char nombre[20];
-    bool completada;
     int id;
+    bool completada;
+    bool autoeliminar;
 } Tarea;
 
 void agregar_tarea(Tarea tareas[], int *n);
 void mostrar_tareas(Tarea tareas[], int *n);
 void completar_tarea(Tarea tareas[], int *n);
-void eliminar_tarea(Tarea tareas[], int *n);
+void eliminar_tarea_any(Tarea tareas[], int *n);
 
 #endif

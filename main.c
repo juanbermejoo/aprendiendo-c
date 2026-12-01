@@ -12,7 +12,7 @@ int main(){
     
     while (seguir){
         int opt;
-        printf("Opcion 1: Anadir tarea\tOpcion 2: Ver tareas\tOpcion 3: Salir\n");
+        printf("\nOpcion 1: Anadir tarea\tOpcion 2: Ver tareas\tOpcion 3: Completar tarea\tOpcion 4: Eliminar tarea\tOpcion 5: Salir\n\n");
         scanf("%d", &opt);
         switch (opt)
         {
@@ -25,9 +25,9 @@ int main(){
         case 3:
             completar_tarea(tareas, &n_tareas);
             break;
-        /*case 4:
-            eliminar_tarea(tareas, &n_tareas);
-            break;*/
+        case 4:
+            eliminar_tarea_any(tareas, &n_tareas);
+            break;
         case 5:
             seguir = false;
             break;
