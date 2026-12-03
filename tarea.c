@@ -2,7 +2,6 @@
 #include "tarea.h"
 
 int buscar_tarea(Tarea tareas[], int n,int id ){
-    int resultado;
     for (int i= 0 ; i< n;i++){
         if (tareas[i].id == id)
             return i;
