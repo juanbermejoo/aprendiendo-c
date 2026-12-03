@@ -67,7 +67,7 @@ void completar_tarea(Tarea tareas[], int *n){
     tareas[i].completada = true;
 
     if (tareas[i].autoeliminar)
-        eliminar_tarea(tareas,i, *n);
+        eliminar_tarea(tareas,i, n);
 }
 
 void eliminar_tarea_any(Tarea tareas[], int *n){

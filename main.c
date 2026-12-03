@@ -1,43 +1,77 @@
+
 #include <stdio.h>
 #include "tarea.h"
 #include <stdbool.h>
 
-
-int main(){
+int main(void) {
 
     Tarea tareas[100];
 
     int n_tareas = 0;
+    int opt;
     bool seguir = true;
-    
-    while (seguir){
-        int opt;
-        printf("\nOpcion 1: Anadir tarea\tOpcion 2: Ver tareas\tOpcion 3: Completar tarea\tOpcion 4: Eliminar tarea\tOpcion 5: Salir\n\n");
-        scanf("%d", &opt);
-        if ((opt) != 1 || (opt) != 2 ||(opt) != 3 ||(opt) != 4 ||(opt) != 5 ){
-            printf("Introduzca un valor adecuado");
+
+    while (seguir) {
+
+        printf("\n========== GESTOR DE TAREAS ==========\n");
+        printf("1. Anadir tarea\n");
+        printf("2. Ver tareas\n");
+        printf("3. Completar tarea\n");
+        printf("4. Eliminar tarea\n");
+        printf("5. Salir\n");
+        printf("======================================\n");
+
+        // Validar la entrada del usuario
+        while (1) {
+
+            printf("Introduce una opcion: ");
+
+            int resultado = scanf("%d", &opt);
+
+            if (resultado == 1) {
+                break;
+            }
+
+            if (resultado == EOF) {
+                return 0;
+            }
+
+            printf("Introduce un numero valido.\n");
+
+            // Limpiar el buffer de entrada
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
         }
-        else{
-            switch (opt)
-            {
+
+        // Ejecutar la opcion seleccionada
+        switch (opt) {
+
             case 1:
                 agregar_tarea(tareas, &n_tareas);
                 break;
+
             case 2:
                 mostrar_tareas(tareas, &n_tareas);
                 break;
+
             case 3:
                 completar_tarea(tareas, &n_tareas);
                 break;
+
             case 4:
                 eliminar_tarea_any(tareas, &n_tareas);
                 break;
+
             case 5:
                 seguir = false;
+                printf("Cerrando gestor de tareas...\n");
                 break;
+
             default:
+                printf("Opcion no valida. Selecciona entre 1 y 5.\n");
                 break;
-            }
         }
     }
+
+    return 0;
 }
