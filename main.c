@@ -1,9 +1,20 @@
 
 #include <stdio.h>
 #include "tarea.h"
-#include <stdbool.h>
+#include "database.h"
 
 int main(void) {
+
+    sqlite3 *db = NULL;
+
+    int rc = conectar_db(&db);
+
+    if (rc != SQLITE_OK){
+        printf("No se ha podido abrir correctamente la databse.\n");
+        return 1;
+    }
+
+    crear_tabla(db);
 
     Tarea tareas[100];
 
@@ -63,8 +74,10 @@ int main(void) {
                 break;
 
             case 5:
-                seguir = false;
                 printf("Cerrando gestor de tareas...\n");
+                sqlite3_close(db);  
+                db = NULL;          
+                seguir = false;
                 break;
 
             default:
