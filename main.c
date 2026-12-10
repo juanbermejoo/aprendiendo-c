@@ -1,5 +1,7 @@
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
 #include "tarea.h"
 #include "database.h"
 
@@ -10,19 +12,35 @@ int main(void) {
     int rc = conectar_db(&db);
 
     if (rc != SQLITE_OK){
-        printf("No se ha podido abrir correctamente la databse.\n");
+        printf("No se ha podido abrir correctamente la database.\n");
         return 1;
     }
 
-    crear_tabla(db);
+    rc = crear_tabla(db);
 
-    Tarea tareas[100];
+    printf("%d", rc);
+
 
     int n_tareas = 0;
     int opt;
     bool seguir = true;
-
+    
     while (seguir) {
+        
+        n_tareas = select_count(db);
+
+        Tarea *tareas = malloc(n_tareas > 0 ? n_tareas * sizeof(Tarea) : sizeof(Tarea));
+
+        if (tareas == NULL) {
+            printf("Error reservando memoria\n");
+            return 1;
+        }
+        
+        rc = asignar_tareas(db, tareas);
+
+        if (rc != SQLITE_DONE){
+            /*Error*/
+        }
 
         printf("\n========== GESTOR DE TAREAS ==========\n");
         printf("1. Anadir tarea\n");
@@ -34,7 +52,7 @@ int main(void) {
 
         // Validar la entrada del usuario
         while (1) {
-
+            
             printf("Introduce una opcion: ");
 
             int resultado = scanf("%d", &opt);
@@ -54,11 +72,13 @@ int main(void) {
             while ((c = getchar()) != '\n' && c != EOF);
         }
 
+
+
         // Ejecutar la opcion seleccionada
         switch (opt) {
 
             case 1:
-                agregar_tarea(tareas, &n_tareas);
+                agregar_tarea(tareas, &n_tareas, db);
                 break;
 
             case 2:
@@ -84,6 +104,8 @@ int main(void) {
                 printf("Opcion no valida. Selecciona entre 1 y 5.\n");
                 break;
         }
+
+        free(tareas);
     }
 
     return 0;

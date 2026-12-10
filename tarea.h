@@ -2,15 +2,17 @@
 #define TAREA_H
 
 #include <stdbool.h>
+#include "database.h"
 
 typedef struct {
-    char nombre[20];
     int id;
+    char nombre[15];
+    char descripcion[255];
     bool completada;
     bool autoeliminar;
 } Tarea;
 
-void agregar_tarea(Tarea tareas[], int *n);
+void agregar_tarea(Tarea tareas[], int *n, sqlite3 *db);
 void mostrar_tareas(Tarea tareas[], int *n);
 void completar_tarea(Tarea tareas[], int *n);
 void eliminar_tarea_any(Tarea tareas[], int *n);

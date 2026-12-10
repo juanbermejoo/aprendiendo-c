@@ -1,5 +1,7 @@
 #include <stdio.h>
+#include <string.h>
 #include "tarea.h"
+#include "database.h"
 
 int buscar_tarea(Tarea tareas[], int n,int id ){
     for (int i= 0 ; i< n;i++){
@@ -9,18 +11,21 @@ int buscar_tarea(Tarea tareas[], int n,int id ){
     return -1;
 }
 
-void agregar_tarea(Tarea tareas[], int *n){
+void agregar_tarea(Tarea tareas[], int *n, sqlite3 *db){
 
-    if (*n >= 100) {
-    printf("No se pueden anadir mas tareas.\n");
-    return;
-    }
 
-    printf("Que tarea desea anadir?\n");
+
+    printf("\nQue tarea desea anadir?\n");
     getchar();
-    fgets(tareas[*n].nombre, sizeof(tareas[*n].nombre), stdin);
+    fgets(tareas[*n].nombre, 15, stdin);
+    tareas[*n].nombre[strcspn(tareas[*n].nombre, "\n")] = '\0';
+    printf("\nDescripcion: \n");
+    fgets(tareas[*n].descripcion, 255, stdin);
+    tareas[*n].descripcion[strcspn(tareas[*n].descripcion, "\n")] = '\0';
     tareas[*n].id = *n + 1;
     tareas[*n].completada = false;
+
+
     
     char respuesta;
     printf("Desea autoeliminar la tarea una vez completada?\t(y/n)\n");
@@ -34,15 +39,28 @@ void agregar_tarea(Tarea tareas[], int *n){
         tareas[*n].autoeliminar = false;
     }
         
-        printf("Tarea anadida. \n");
-        (*n)++;
+    printf("Tarea anadida al struct. \n");
+    
+    int rc = agregar(db, 
+        tareas[*n].id, 
+        tareas[*n].nombre, 
+        tareas[*n].descripcion, 
+        tareas[*n].completada, 
+        tareas[*n].autoeliminar);
+        
+    if (rc != SQLITE_DONE)
+        printf("Error añadiendo la tarea: %s\n", sqlite3_errmsg(db));
+    (*n)++;
     }
 
 void mostrar_tareas(Tarea tareas[], int *n){
 
+
     printf("Tareas:\n");
     for(int i = 0;i < *n ; i++){
-        printf("%d\t%s\tCompletada: %s\tAutocompletado %s\n", tareas[i].id, tareas[i].nombre, tareas[i].completada ? "Si" : "No", tareas[i].autoeliminar ? "Si" : "No");
+        printf("\n%d\t%s\t%s\tCompletada: %s\tAutocompletado %s\n\n",
+        tareas[i].id, tareas[i].nombre, tareas[i].descripcion, tareas[i].completada ? "Si" : "No",
+        tareas[i].autoeliminar ? "Si" : "No");
     }
 }
 
