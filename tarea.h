@@ -2,6 +2,7 @@
 #define TAREA_H
 
 #include <stdbool.h>
+#include <stdlib.h>
 #include "database.h"
 
 typedef struct {
@@ -14,7 +15,7 @@ typedef struct {
 
 void agregar_tarea(Tarea tareas[], int *n, sqlite3 *db);
 void mostrar_tareas(Tarea tareas[], int *n);
-void completar_tarea(Tarea tareas[], int *n);
+void completar_tarea(Tarea tareas[], int *n, sqlite3 *db);
 void eliminar_tarea_any(Tarea tareas[], int *n);
 
 #endif

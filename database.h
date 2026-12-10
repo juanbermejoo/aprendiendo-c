@@ -1,9 +1,8 @@
 #ifndef DATABASE_H
 #define DATABASE_H
 
-#include "tarea.h"
-
 #include <sqlite3.h>
+#include "tarea.h"
 
 int conectar_db(sqlite3 **db);
 
@@ -19,5 +18,7 @@ int agregar(sqlite3 *db,
 int select_count(sqlite3 *db);
 
 int asignar_tareas(sqlite3 *db, Tarea tareas[]);
+
+int sync(sqlite3 *db, Tarea tareas[]);
 
 #endif

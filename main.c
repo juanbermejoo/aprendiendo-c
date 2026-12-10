@@ -7,6 +7,16 @@
 
 int main(void) {
 
+    struct Tarea {
+        int id;
+        char nombre[15];
+        char descripcion[255];
+        bool completada;
+        bool autoeliminar;
+    };
+
+    struct Tarea tareas[100] = {{0}};
+
     sqlite3 *db = NULL;
 
     int rc = conectar_db(&db);
@@ -26,21 +36,6 @@ int main(void) {
     bool seguir = true;
     
     while (seguir) {
-        
-        n_tareas = select_count(db);
-
-        Tarea *tareas = malloc(n_tareas > 0 ? n_tareas * sizeof(Tarea) : sizeof(Tarea));
-
-        if (tareas == NULL) {
-            printf("Error reservando memoria\n");
-            return 1;
-        }
-        
-        rc = asignar_tareas(db, tareas);
-
-        if (rc != SQLITE_DONE){
-            /*Error*/
-        }
 
         printf("\n========== GESTOR DE TAREAS ==========\n");
         printf("1. Anadir tarea\n");

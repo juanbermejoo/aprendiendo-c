@@ -64,15 +64,16 @@ void mostrar_tareas(Tarea tareas[], int *n){
     }
 }
 
-void eliminar_tarea(Tarea tareas[],int j,  int *n){
-    
-    for (int i = j; i < *n-1 ; i++){
-        tareas[i] = tareas[i+1];
-    }
-    *n = *n -1;
+void eliminar_tarea(Tarea tareas[],int j,  int *n, sqlite3 *db){
+
+    int id = tareas[j].id;
+    int delete(db, id);
+
+    int sync(db, tareas);
+
 }
 
-void completar_tarea(Tarea tareas[], int *n){
+void completar_tarea(Tarea tareas[], int *n,sqlite3 *db){
     int id, i;
     printf("Que tarea desea completar? \n");
     scanf("%d", &id);
@@ -84,7 +85,7 @@ void completar_tarea(Tarea tareas[], int *n){
     tareas[i].completada = true;
 
     if (tareas[i].autoeliminar)
-        eliminar_tarea(tareas,i, n);
+        eliminar_tarea(tareas,i, n,db);
 }
 
 void eliminar_tarea_any(Tarea tareas[], int *n){

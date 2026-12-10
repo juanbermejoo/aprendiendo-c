@@ -57,7 +57,7 @@ int agregar(sqlite3 *db,
     sqlite3_bind_int(stmt,4,completada);
     sqlite3_bind_int(stmt,5,autoeliminar);
 
-    int rc = sqlite3_step(stmt);
+    int rc = sqlite3_exec(db, stmt, NULL, NULL, NULL);
 
     return rc;
 }
@@ -107,4 +107,21 @@ int asignar_tareas(sqlite3 *db, Tarea tareas[]){
 
     sqlite3_finalize(stmt);
     return rc;
+}
+
+int sync(sqlite3 *db, Tarea tareas[]){
+    int n_tareas = select_count(db);
+
+    tareas = malloc(n_tareas > 0 ? n_tareas * sizeof(Tarea) : sizeof(Tarea));
+
+    if (tareas == NULL) {
+        printf("Error reservando memoria\n");
+        return 1;
+    }
+    
+    int rc = asignar_tareas(db, tareas);
+
+    if (rc != SQLITE_DONE){
+        /*Error*/
+    }
 }
